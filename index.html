@@ -1293,8 +1293,10 @@
         🔁 Exercise: <strong>Thu 12:00–14:00</strong> · MA 001<br>
         ➕ Mathematical Foundations for ML (+3 CP, elective for ML1-X / DL1): Wed 12:15–13:45 lecture · Fri 14:15–15:45 exercise · SG04 501 · 5 weeks from 21 Oct · weekly homework (groups of 2–3, due Wed 12:00, ≥50% to sit exam) · 🗓 Test: 02 Dec 2026, 12:15–13:45 · retake 16 Dec · 🔗 ISIS 50943<br>
         👨‍🏫 Prof. Dr. Klaus-Robert Müller · Dr. Jacob Kauffmann · 🔗 ISIS 49770<br>
-        🗓 Exam 1: Thu 04 Mar 2027, 10:30–13:30, HE 101<br>
-        🗓 Exam 2: Thu 25 Mar 2027, 14:30–17:30, HE 101 / MA 042
+        ✅ Homework requirement met: 6 of 12 weeks passed (14 Dec) · grade = written exam only<br>
+        ⏰ <strong>Exam registration in MOSES: planned to open in January 2027</strong> · ML1-X (12 LP) also needs a passed elective<br>
+        🗓 Exam A: Thu 04 Mar 2027, 11:00–13:00, HE 101<br>
+        🗓 Exam B: Thu 25 Mar 2027, 15:00–17:00, HE 101
       </p>
       <span class="credits">9 Credits</span>
     </div>
@@ -1752,7 +1754,7 @@
     'MLE Tutorial':                        { time:'Fri 10:00–12:00', room:'SG04 501', note:'Machine Learning Engineering tutorial · Wed session clashes with Python für Ingenieure' },
     'Python für Ingenieure':               { time:'Wed 10:00–12:00 (Group 2) · from 21 Oct', room:'HFT-TA 125', note:'FG Technische Akustik · Homework due 08 Nov · Final test: Mon 18 Jan 2027, 17:00, HE 101' },
     'Privacy Fundamentals':                { time:'Mon 10:00–12:00 · from 12 Oct', room:'HFT-TA 125', note:'Part of the SNET module AI Agents &amp; Privacy (6 LP, oral exam) · Prof. Axel Küpper' },
-    'Machine Learning 1':                  { time:'Thu 14:00–16:00 · from 15 Oct', room:'HE 101', note:'Prof. Dr. Klaus-Robert Müller · Dr. Jacob Kauffmann · ISIS 49770 · Exam 1: Thu 4 Mar 2027, 10:30, HE 101' },
+    'Machine Learning 1':                  { time:'Thu 14:00–16:00 · from 15 Oct', room:'HE 101', note:'Prof. Dr. Klaus-Robert Müller · Dr. Jacob Kauffmann · ISIS 49770 · Exam A: Thu 4 Mar 2027, 11:00, HE 101' },
     'Machine Learning 1 Exercise':         { time:'Thu 12:00–14:00', room:'MA 001', note:'ML1 exercise' },
     'Math Foundations for ML':             { time:'Wed 12:15–13:45 · 21 Oct – 25 Nov', room:'SG04 501', note:'Martin Michajlow et al. · ISIS 50943 · homework due Wed 12:00 · Test: 02 Dec 2026, 12:15' },
     'Math Foundations for ML Exercise':    { time:'Fri 14:15–15:45 · until 27 Nov', room:'SG04 501', note:'Discussion of exercise sheets' },
@@ -1848,7 +1850,7 @@
   // ── Exam countdown ──
   const EXAMS = [
     { course:'Python für Ingenieure', label:'Erklärung zur Portfolioprüfung', date:'2026-12-20T23:59', room:'ISIS (2FA login)', color:'#27ae60', deadline:'Required for the portfolio exam — check it is confirmed' },
-    { course:'Machine Learning 1', label:'Sheet 9 (theory + programming)', date:'2026-12-17T12:00', room:'ISIS', color:'#2980b9', deadline:'Theory: 1 PDF per group · programming: everyone submits' },
+    { course:'Machine Learning 1', label:'Sheet 9 (theory + programming)', date:'2026-12-17T12:00', room:'ISIS', color:'#2980b9', deadline:'Optional — 6 of 12 weeks already passed' },
     { course:'Deep Learning 1', label:'Homework sheet (RNNs)', date:'2026-12-15T23:59', room:'ISIS', color:'#c0392b', deadline:'1 PDF per group' },
     { course:'Credit transfer', label:'Apply for credit transfer (Teil B form)', date:'2027-04-12T00:00', room:'Prüfungsausschuss', color:'#e74c3c', deadline:'5G/6G, AMLS, NLP, DPL, SENA, DST — around semester start' },
     { course:'Python für Ingenieure', label:'HA discussion (mandatory)', date:'2026-11-25T13:30', room:'—', color:'#27ae60', deadline:'Passed ✅' },
@@ -1874,9 +1876,9 @@
     { course:'Math Foundations for ML', label:'Test', date:'2026-12-02T12:15', room:'TBA', color:'#2980b9', deadline:'90 min · needs ≥50% homework points' },
     { course:'Machine Learning Engineering', label:'Exam 1', date:'2027-02-16T14:00', room:'HE 101', color:'#8e44ad', deadline:'' },
     { course:'Deep Learning 1', label:'Exam 1', date:'2027-02-18T11:30', room:'MA 001', color:'#c0392b', deadline:'Closed book · 11:30–13:30' },
-    { course:'Machine Learning 1', label:'Exam 1', date:'2027-03-04T10:30', room:'HE 101', color:'#2980b9', deadline:'Retake' },
+    { course:'Machine Learning 1', label:'Exam A', date:'2027-03-04T11:00', room:'HE 101', color:'#2980b9', deadline:'11:00–13:00' },
     { course:'Machine Learning Engineering', label:'Exam 2', date:'2027-03-31T14:00', room:'HE 101', color:'#8e44ad', deadline:'' },
-    { course:'Machine Learning 1', label:'Exam 2', date:'2027-03-25T14:30', room:'HE 101 / MA 042', color:'#2980b9', deadline:'' },
+    { course:'Machine Learning 1', label:'Exam B', date:'2027-03-25T15:00', room:'HE 101', color:'#2980b9', deadline:'15:00–17:00' },
     { course:'Deep Learning 1', label:'Exam 2', date:'2027-04-08T14:30', room:'H 0104', color:'#c0392b', deadline:'14:30–16:30' },
   ];
   EXAMS.sort((a, b) => a.date.localeCompare(b.date));
@@ -1972,22 +1974,21 @@
   const DAY_PLANS = {
     '2026-12-14': [
       { k:'study', c:'dl1', w:'DL1 — review lecture 9 (RNNs) and work on Sheet 9' },
-      { k:'study', c:'ml1', w:'ML1 — download Sheet 9, start with the programming part' },
+      { k:'study', c:'ml1', w:'ML1 Sheet 9 (optional)', n:'6 of 12 weeks already passed — tell the group if you skip it' },
     ],
     '2026-12-15': [
       { k:'study', c:'dl1', w:'DL1 Sheet 9 (RNNs) — group submission', n:'Due today 23:59' },
-      { k:'study', c:'ml1', w:'ML1 Sheet 9 — finish and submit both parts', n:'Due Thu 12:00 — hand in early, Wednesday is free' },
+      { k:'study', c:'dia', w:'DIA exercise — read the task and set up the code', n:'Due 28 Jan, exam prerequisite, 80–90 h' },
     ],
     '2026-12-16': [
       { k:'free', c:'misc', w:'🎂 Birthday — nothing planned' },
     ],
     '2026-12-17': [
-      { k:'study', c:'ml1', w:'Check that ML1 Sheet 9 (theory + programming) is submitted', n:'Before 12:00' },
       { k:'study', c:'privacy', w:'Privacy — chapter 3 (last open one)' },
       { k:'study', c:'dia', w:'DIA — new lecture, if there is one' },
     ],
     '2026-12-18': [
-      { k:'study', c:'dia', w:'DIA exercise — read the task, get the Pandas part running', n:'Due 28 Jan, exam prerequisite, 80–90 h' },
+      { k:'study', c:'dia', w:'DIA exercise — get the Pandas part running' },
       { k:'study', c:'py', w:'Python PA2', n:'Compare with the official ISIS version first' },
     ],
     '2026-12-19': [
@@ -2103,8 +2104,8 @@
         { name: 'Python für Ingenieure Exam 1', rooms: 'HE 101', time: '18 Jan 2027, 16:00–20:30' },
         { name: 'Python für Ingenieure Exam 2', rooms: 'HE 101', time: '25 Jan 2027, 16:00–20:30' },
         { name: 'Machine Learning Engineering Exam 1', rooms: 'HE 101', time: '16 Feb 2027, 14:00–17:15' },
-        { name: 'Machine Learning 1 Exam 1', rooms: 'HE 101', time: '04 Mar 2027, 10:30–13:30' },
-        { name: 'Machine Learning 1 Exam 2', rooms: 'HE 101', time: '25 Mar 2027, 14:30–17:30' },
+        { name: 'Machine Learning 1 Exam A', rooms: 'HE 101', time: '04 Mar 2027, 11:00–13:00' },
+        { name: 'Machine Learning 1 Exam B', rooms: 'HE 101', time: '25 Mar 2027, 15:00–17:00' },
         { name: 'Machine Learning Engineering Exam 2', rooms: 'HE 101', time: '31 Mar 2027, 14:00–17:15' },
       ]
     },
@@ -2120,7 +2121,6 @@
         { name: 'Machine Learning 1 Exercise', rooms: 'MA 001', time: 'Thu 12:00–14:00' },
         { name: 'Data Integration & Large-scale Analysis', rooms: 'MA 041', time: 'Thu 16:00–18:00' },
         { name: 'Deep Learning 1 Exam 1', rooms: 'MA 001', time: '18 Feb 2027, 11:30–13:30' },
-        { name: 'Machine Learning 1 Exam 2', rooms: 'MA 042', time: '25 Mar 2027, 14:30–17:30 (with HE 101)' },
       ]
     },
     {
