@@ -581,6 +581,8 @@
     .wp-list { display: flex; flex-direction: column; gap: .5rem; }
     .wp-item { display: grid; grid-template-columns: 7.2rem 1fr; gap: .8rem; align-items: start; background: #fff; border: 1px solid var(--tu-border); border-left: 4px solid var(--c, #999); border-radius: var(--radius); padding: .65rem .9rem; }
     .wp-item.class { background: var(--tu-light); }
+    .wp-item.todo { cursor: pointer; }
+    .wp-item.todo.done .wp-what { text-decoration: line-through; opacity: .55; }
     .wp-time { font-variant-numeric: tabular-nums; font-size: .82rem; color: var(--tu-gray); font-weight: 600; }
     .wp-what { font-size: .9rem; color: var(--tu-dark); }
     .wp-what small { display: block; color: #777; font-size: .78rem; margin-top: .1rem; }
@@ -1870,7 +1872,6 @@
     { course:'Python für Ingenieure', label:'Final test (2nd date)', date:'2027-01-25T17:00', room:'HE 101', color:'#27ae60', deadline:'' },
     { course:'Python für Ingenieure', label:'PA3 due', date:'2027-01-31T22:59', room:'ISIS', color:'#27ae60', deadline:'' },
     { course:'Math Foundations for ML', label:'Test', date:'2026-12-02T12:15', room:'TBA', color:'#2980b9', deadline:'90 min · needs ≥50% homework points' },
-    { course:'Math Foundations for ML', label:'Test (retake)', date:'2026-12-16T12:15', room:'TBA', color:'#2980b9', deadline:'' },
     { course:'Machine Learning Engineering', label:'Exam 1', date:'2027-02-16T14:00', room:'HE 101', color:'#8e44ad', deadline:'' },
     { course:'Deep Learning 1', label:'Exam 1', date:'2027-02-18T11:30', room:'MA 001', color:'#c0392b', deadline:'Closed book · 11:30–13:30' },
     { course:'Machine Learning 1', label:'Exam 1', date:'2027-03-04T10:30', room:'HE 101', color:'#2980b9', deadline:'Retake' },
@@ -1966,6 +1967,38 @@
       { t:'17:00–18:00', k:'study', c:'misc', w:'Weekly review', n:'Log hours in Study Log, check next week\'s deadlines below' },
     ],
   ];
+  // One-off plans for specific dates; they replace the recurring template for that day.
+  // Items without a time are to-dos that can be ticked (saved in this browser only).
+  const DAY_PLANS = {
+    '2026-12-14': [
+      { k:'study', c:'dl1', w:'DL1 — review lecture 9 (RNNs) and work on Sheet 9' },
+      { k:'study', c:'ml1', w:'ML1 — download Sheet 9, start with the programming part' },
+    ],
+    '2026-12-15': [
+      { k:'study', c:'dl1', w:'DL1 Sheet 9 (RNNs) — group submission', n:'Due today 23:59' },
+      { k:'study', c:'ml1', w:'ML1 Sheet 9 — finish and submit both parts', n:'Due Thu 12:00 — hand in early, Wednesday is free' },
+    ],
+    '2026-12-16': [
+      { k:'free', c:'misc', w:'🎂 Birthday — nothing planned' },
+    ],
+    '2026-12-17': [
+      { k:'study', c:'ml1', w:'Check that ML1 Sheet 9 (theory + programming) is submitted', n:'Before 12:00' },
+      { k:'study', c:'privacy', w:'Privacy — chapter 3 (last open one)' },
+      { k:'study', c:'dia', w:'DIA — new lecture, if there is one' },
+    ],
+    '2026-12-18': [
+      { k:'study', c:'dia', w:'DIA exercise — read the task, get the Pandas part running', n:'Due 28 Jan, exam prerequisite, 80–90 h' },
+      { k:'study', c:'py', w:'Python PA2', n:'Compare with the official ISIS version first' },
+    ],
+    '2026-12-19': [
+      { k:'study', c:'dia', w:'DIA exercise — 3–4 h' },
+    ],
+    '2026-12-20': [
+      { k:'study', c:'py', w:'Upload Python PA1', n:'Due 22:59' },
+      { k:'study', c:'py', w:'Confirm the Erklärung zur Portfolioprüfung', n:'Due 23:59, needs 2FA login' },
+      { k:'study', c:'py', w:'Python PA2 — continue' },
+    ],
+  };
   const WP_DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 
   (function weeklyPlan() {
@@ -1983,9 +2016,30 @@
     function iso(d) { return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
     function mins(t) { const [a,b] = t.split('–').map(x => x.split(':').map(Number)); return (b[0]*60+b[1]) - (a[0]*60+a[1]); }
 
+    function readDone(day) { try { return JSON.parse(localStorage.getItem('wp-done-' + day)) || []; } catch { return []; } }
+
+    function showTodos(idx, day, items) {
+      const done = readDone(day);
+      list.innerHTML = items.map((it, i) => `
+        <label class="wp-item todo${done.includes(i) ? ' done' : ''}" style="--c:${WP_C[it.c]}">
+          <div class="wp-time">${it.k === 'free' ? 'Free' : `<input type="checkbox" data-i="${i}"${done.includes(i) ? ' checked' : ''}> To do`}</div>
+          <div class="wp-what">${it.w}${it.n ? `<small>${it.n}</small>` : ''}</div>
+        </label>`).join('');
+      list.querySelectorAll('input').forEach(box => box.addEventListener('change', () => {
+        const now = [...list.querySelectorAll('input:checked')].map(b => +b.dataset.i);
+        try { localStorage.setItem('wp-done-' + day, JSON.stringify(now)); } catch {}
+        showTodos(idx, day, items);
+      }));
+      const todo = items.filter(i => i.k !== 'free').length;
+      sum.textContent = `${WP_DAYS[idx]} ${dateOf(idx).getDate()}.${dateOf(idx).getMonth()+1}.` + (todo ? ` · ${done.length} of ${todo} done` : '');
+      [...tabs.children].forEach((b,i) => b.classList.toggle('is-active', i === idx));
+    }
+
     function show(idx) {
       const day = iso(dateOf(idx));
-      const items = WEEK_PLAN[idx].filter(it => (!it.from || day >= it.from) && (!it.until || day <= it.until));
+      const own = DAY_PLANS[day];
+      const items = own || WEEK_PLAN[idx].filter(it => (!it.from || day >= it.from) && (!it.until || day <= it.until));
+      if (own) { showTodos(idx, day, own); return; }
       list.innerHTML = items.map(it => `
         <div class="wp-item ${it.k}" style="--c:${WP_C[it.c]}">
           <div class="wp-time">${it.t}</div>
