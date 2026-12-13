@@ -1288,8 +1288,10 @@
         🔁 Tutorial: <strong>Fri 10:00–12:00</strong> · SG04 501 (Wed session clashes with Python für Ingenieure)<br>
         👨‍🏫 Jannik Wolff et al. · 🔗 ISIS 49700<br>
         ⚠️ Same module as PyML — cannot be taken if PyML was already passed<br>
-        🗓 Exam 1: Tue 16 Feb 2027, 14:00–17:15, HE 101<br>
-        🗓 Exam 2: Wed 31 Mar 2027, 14:00–17:15, HE 101
+        ✅ No exam prerequisites · assignments are ungraded practice · one double-sided A4 note sheet allowed<br>
+        ⏰ <strong>MOSES: register by Tue 09 Feb 2027</strong> · deregister without a reason until Sat 13 Feb<br>
+        🗓 Exam 1: Tue 16 Feb 2027, 14:30–16:30, HE 101<br>
+        🗓 Exam 2: Wed 31 Mar 2027, 14:30–16:30, HE 101
       </p>
       <span class="credits">6 ECTS</span>
     </div>
@@ -1759,7 +1761,7 @@
   const TT_INFO = {
     'Data Integration & Large-scale Analysis': { time:'Thu 16:00–18:00 · from 15 Oct', room:'MA 041', note:'Prof. Matthias Böhm (DAMS) · ⚠ Same slot as Deep Learning 1 (Thu) · Exam: 04 Feb / 25 Feb / 18 Mar 2027, 16:00' },
     'Deep Learning 1':                     { time:'Mon 14:00–16:00 & Thu 16:00–18:00', room:'MA 001 (Mon) · EW 203 (Thu)', note:'Dr. Oliver Eberle · Dr. Niklas Gebauer · ISIS 50013 · Homework due Tue 23:55 · Exam 1: Thu 18 Feb 2027, 11:30, MA 001' },
-    'Machine Learning Engineering':        { time:'Tue 16:00–18:00', room:'MA 043', note:'Jannik Wolff et al. · ISIS 49700 · Exam 1: Tue 16 Feb 2027, 14:00, HE 101' },
+    'Machine Learning Engineering':        { time:'Tue 16:00–18:00', room:'MA 043', note:'Jannik Wolff et al. · ISIS 49700 · Exam 1: Tue 16 Feb 2027, 14:30, HE 101' },
     'MLE Tutorial':                        { time:'Fri 10:00–12:00', room:'SG04 501', note:'Machine Learning Engineering tutorial · Wed session clashes with Python für Ingenieure' },
     'Python für Ingenieure':               { time:'Wed 10:00–12:00 (Group 2) · from 21 Oct', room:'HFT-TA 125', note:'FG Technische Akustik · Homework due 08 Nov · Final test: Mon 18 Jan 2027, 17:00, HE 101' },
     'Privacy Fundamentals':                { time:'Mon 10:00–12:00 · from 12 Oct', room:'HFT-TA 125', note:'Part of the SNET module AI Agents &amp; Privacy (6 LP, oral exam) · Prof. Axel Küpper' },
@@ -1883,10 +1885,12 @@
     { course:'Python für Ingenieure', label:'Final test (2nd date)', date:'2027-01-25T17:00', room:'HE 101', color:'#27ae60', deadline:'' },
     { course:'Python für Ingenieure', label:'PA3 due', date:'2027-01-31T22:59', room:'ISIS', color:'#27ae60', deadline:'' },
     { course:'Math Foundations for ML', label:'Test', date:'2026-12-02T12:15', room:'TBA', color:'#2980b9', deadline:'90 min · needs ≥50% homework points' },
-    { course:'Machine Learning Engineering', label:'Exam 1', date:'2027-02-16T14:00', room:'HE 101', color:'#8e44ad', deadline:'' },
+    { course:'Machine Learning Engineering', label:'MOSES registration closes', date:'2027-02-09T23:59', room:'MOSES', color:'#8e44ad', deadline:'One week before the exam' },
+    { course:'Machine Learning Engineering', label:'Last day to deregister', date:'2027-02-13T23:59', room:'MOSES', color:'#8e44ad', deadline:'Decide: take the exam or move MLE to next semester' },
+    { course:'Machine Learning Engineering', label:'Exam 1', date:'2027-02-16T14:30', room:'HE 101', color:'#8e44ad', deadline:'14:30–16:30 · one A4 note sheet' },
     { course:'Deep Learning 1', label:'Exam 1', date:'2027-02-18T11:30', room:'MA 001', color:'#c0392b', deadline:'Closed book · 11:30–13:30' },
     { course:'Machine Learning 1', label:'Exam A', date:'2027-03-04T11:00', room:'HE 101', color:'#2980b9', deadline:'11:00–13:00' },
-    { course:'Machine Learning Engineering', label:'Exam 2', date:'2027-03-31T14:00', room:'HE 101', color:'#8e44ad', deadline:'' },
+    { course:'Machine Learning Engineering', label:'Exam 2', date:'2027-03-31T14:30', room:'HE 101', color:'#8e44ad', deadline:'14:30–16:30' },
     { course:'Machine Learning 1', label:'Exam B', date:'2027-03-25T15:00', room:'HE 101', color:'#2980b9', deadline:'15:00–17:00' },
     { course:'Deep Learning 1', label:'Exam 2', date:'2027-04-08T13:30', room:'H 0104', color:'#c0392b', deadline:'13:30–16:30 per ISIS' },
   ];
@@ -1932,15 +1936,15 @@
     { from:'2026-12-14', to:'2026-12-20', t:'Close open items', g:[
       ['dl1','DL1 Sheet 9 (RNNs), Tue 23:55'], ['privacy','Privacy chapter 3'], ['dia','DIA exercise: Pandas part running (~8 h)'], ['py','Upload PA1 and confirm the Erklärung by Sun 20 Dec'] ] },
     { from:'2026-12-21', to:'2027-01-03', t:'Holidays: DIA exercise block', g:[
-      ['dia','DIA exercise: ~30 h — Pandas done, first Spark version'], ['py','Python PA2 finished'], ['misc','Free: 24–26 Dec, 31 Dec, 1 Jan'] ] },
+      ['dia','DIA exercise: ~30 h — Pandas done, first Spark version'], ['mle','MLE catch-up: lectures 1–4, assignments A0 and A1 (~15 h)'], ['py','Python PA2 finished'], ['misc','Free: 24–26 Dec, 31 Dec, 1 Jan'] ] },
     { from:'2027-01-04', to:'2027-01-17', t:'Registrations and Python', g:[
-      ['py','Online test 2: Thu 7 Jan, start by 11:30'], ['misc','MOSES: AI Agents & Privacy by 15 Jan; ML1-X, DL1 and DIA as soon as they open'], ['py','Choose the final-test date by 14 Jan · upload PA2 by 17 Jan'], ['dia','DIA exercise: ~25 h — Spark version and optimisation'], ['py','Review for the final test on 18 Jan'] ] },
+      ['py','Online test 2: Thu 7 Jan, start by 11:30'], ['misc','MOSES: AI Agents & Privacy by 15 Jan; ML1-X, DL1 and DIA as soon as they open'], ['py','Choose the final-test date by 14 Jan · upload PA2 by 17 Jan'], ['dia','DIA exercise: ~25 h — Spark version and optimisation'], ['mle','MLE: lectures 5–6, assignment A2'], ['py','Review for the final test on 18 Jan'] ] },
     { from:'2027-01-18', to:'2027-01-31', t:'Hand-ins', g:[
-      ['py','Python final test: Mon 18 Jan, 17:00, HE 101'], ['dia','DIA exercise: report, submit by 25 Jan (deadline 28 Jan)'], ['py','PA3: do it and upload by 31 Jan'], ['dia','Start DIA exam review'] ] },
+      ['py','Python final test: Mon 18 Jan, 17:00, HE 101'], ['dia','DIA exercise: report, submit by 25 Jan (deadline 28 Jan)'], ['py','PA3: do it and upload by 31 Jan'], ['mle','MLE: one new lecture a week'], ['dia','Start DIA exam review'] ] },
     { from:'2027-02-01', to:'2027-02-04', t:'DIA exam', g:[
       ['dia','Review all DIA notes + old exams'], ['dia','DIA exam: Thu 4 Feb, 16:00'] ] },
-    { from:'2027-02-05', to:'2027-02-18', t:'DL1 exam', g:[
-      ['dl1','DL1: all lectures, sheets and solutions'], ['agents','AI Agents + Privacy: 5 key points per chapter'], ['dl1','DL1 exam: Thu 18 Feb, 11:30, MA 001'] ] },
+    { from:'2027-02-05', to:'2027-02-18', t:'MLE and DL1 exams', g:[
+      ['dl1','DL1: all lectures, sheets and solutions'], ['mle','MLE: practice exam + A4 note sheet · register by 9 Feb, decide by 13 Feb'], ['mle','MLE exam: Tue 16 Feb, 14:30, HE 101'], ['agents','AI Agents + Privacy: 5 key points per chapter'], ['dl1','DL1 exam: Thu 18 Feb, 11:30, MA 001'] ] },
     { from:'2027-02-19', to:'2027-02-26', t:'Oral exam', g:[
       ['agents','AI Agents & Privacy: practise answering out loud'], ['agents','Oral exam between 15 and 26 Feb — ask for a date after 19 Feb'] ] },
     { from:'2027-02-27', to:'2027-03-04', t:'ML1 exam', g:[
@@ -2084,10 +2088,10 @@
         { name: 'Machine Learning 1', rooms: 'HE 101', time: 'Thu 14:00–16:00' },
         { name: 'Python für Ingenieure Exam 1', rooms: 'HE 101', time: '18 Jan 2027, 16:00–20:30' },
         { name: 'Python für Ingenieure Exam 2', rooms: 'HE 101', time: '25 Jan 2027, 16:00–20:30' },
-        { name: 'Machine Learning Engineering Exam 1', rooms: 'HE 101', time: '16 Feb 2027, 14:00–17:15' },
+        { name: 'Machine Learning Engineering Exam 1', rooms: 'HE 101', time: '16 Feb 2027, 14:30–16:30' },
         { name: 'Machine Learning 1 Exam A', rooms: 'HE 101', time: '04 Mar 2027, 11:00–13:00' },
         { name: 'Machine Learning 1 Exam B', rooms: 'HE 101', time: '25 Mar 2027, 15:00–17:00' },
-        { name: 'Machine Learning Engineering Exam 2', rooms: 'HE 101', time: '31 Mar 2027, 14:00–17:15' },
+        { name: 'Machine Learning Engineering Exam 2', rooms: 'HE 101', time: '31 Mar 2027, 14:30–16:30' },
       ]
     },
     {
