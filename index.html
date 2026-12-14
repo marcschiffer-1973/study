@@ -1933,12 +1933,12 @@
   const WP_C = { privacy:'#0097a7', agents:'#0097a7', dl1:'#c0392b', mle:'#8e44ad', ml1:'#2980b9', math:'#2980b9', py:'#27ae60', dia:'#2c3e50', misc:'#999' };
   // Road to the last exam. Days without their own list in DAY_PLANS show the goals of the current phase.
   const ROADMAP = [
-    { from:'2026-12-14', to:'2026-12-20', t:'Close open items', g:[
-      ['dl1','DL1 Sheet 9 (RNNs), Tue 23:55'], ['privacy','Privacy chapter 3'], ['dia','DIA exercise: Pandas part running (~8 h)'], ['py','Upload PA1 and confirm the Erklärung by Sun 20 Dec'] ] },
+    { from:'2026-12-14', to:'2026-12-20', t:'Birthday week: keep up with the lectures', g:[
+      ['dl1','DL1 Sheet 9 (RNNs), Tue 23:55'], ['privacy','Privacy chapter 3'], ['misc','This week\'s new lectures: DL1, ML1, DIA, AI Agents'], ['py','Upload PA1 and confirm the Erklärung by Sun 20 Dec'] ] },
     { from:'2026-12-21', to:'2027-01-03', t:'Holidays: DIA exercise block', g:[
-      ['dia','DIA exercise: ~30 h — Pandas done, first Spark version'], ['mle','MLE catch-up: lectures 1–4, assignments A0 and A1 (~15 h)'], ['py','Python PA2 finished'], ['misc','Free: 24–26 Dec, 31 Dec, 1 Jan'] ] },
+      ['dia','DIA exercise: ~35 h — Pandas done, first Spark version'], ['mle','MLE catch-up: lectures 1–4, assignments A0 and A1 (~15 h)'], ['py','Python PA2 finished'], ['misc','Free: 24–26 Dec, 31 Dec, 1 Jan'] ] },
     { from:'2027-01-04', to:'2027-01-17', t:'Registrations and Python', g:[
-      ['py','Online test 2: Thu 7 Jan, start by 11:30'], ['misc','MOSES: AI Agents & Privacy by 15 Jan; ML1-X, DL1 and DIA as soon as they open'], ['py','Choose the final-test date by 14 Jan · upload PA2 by 17 Jan'], ['dia','DIA exercise: ~25 h — Spark version and optimisation'], ['mle','MLE: lectures 5–6, assignment A2'], ['py','Review for the final test on 18 Jan'] ] },
+      ['py','Online test 2: Thu 7 Jan, start by 11:30'], ['misc','MOSES: AI Agents & Privacy by 15 Jan; ML1-X, DL1 and DIA as soon as they open'], ['py','Choose the final-test date by 14 Jan · upload PA2 by 17 Jan'], ['dia','DIA exercise: ~30 h — Spark version and optimisation'], ['mle','MLE: lectures 5–6, assignment A2'], ['py','Review for the final test on 18 Jan'] ] },
     { from:'2027-01-18', to:'2027-01-31', t:'Hand-ins', g:[
       ['py','Python final test: Mon 18 Jan, 17:00, HE 101'], ['dia','DIA exercise: report, submit by 25 Jan (deadline 28 Jan)'], ['py','PA3: do it and upload by 31 Jan'], ['mle','MLE: one new lecture a week'], ['dia','Start DIA exam review'] ] },
     { from:'2027-02-01', to:'2027-02-04', t:'DIA exam', g:[
@@ -1955,31 +1955,28 @@
   // Items without a time are to-dos that can be ticked (saved in this browser only).
   const DAY_PLANS = {
     '2026-12-14': [
-      { k:'study', c:'dl1', w:'DL1 — review lecture 9 (RNNs) and work on Sheet 9' },
-      { k:'study', c:'ml1', w:'ML1 Sheet 9 (optional)', n:'6 of 12 weeks already passed — tell the group if you skip it' },
+      { k:'study', c:'dl1', w:'DL1 — review lecture 9 (RNNs), start Sheet 9' },
     ],
     '2026-12-15': [
-      { k:'study', c:'dl1', w:'DL1 Sheet 9 (RNNs) — group submission', n:'Hand in before 23:55 · 7 of 11 sheets passed, 6 needed' },
-      { k:'study', c:'dia', w:'DIA exercise — read the task and set up the code', n:'Due 28 Jan, exam prerequisite, 80–90 h' },
+      { k:'study', c:'dl1', w:'DL1 Sheet 9 (RNNs) — group submission', n:'Hand in before 23:55' },
     ],
     '2026-12-16': [
       { k:'free', c:'misc', w:'🎂 Birthday — nothing planned' },
     ],
     '2026-12-17': [
       { k:'study', c:'privacy', w:'Privacy — chapter 3 (last open one)' },
-      { k:'study', c:'dia', w:'DIA — new lecture, if there is one' },
     ],
     '2026-12-18': [
-      { k:'study', c:'dia', w:'DIA exercise — get the Pandas part running' },
-      { k:'study', c:'py', w:'Python PA2', n:'Compare with the official ISIS version first' },
+      { k:'study', c:'dl1', w:'DL1 — this week\'s new lecture' },
+      { k:'study', c:'ml1', w:'ML1 — this week\'s new lecture' },
     ],
     '2026-12-19': [
-      { k:'study', c:'dia', w:'DIA exercise — 3–4 h' },
+      { k:'study', c:'dia', w:'DIA — this week\'s new lecture' },
+      { k:'study', c:'agents', w:'AI Agents — new chapter, if it is on ISIS' },
     ],
     '2026-12-20': [
       { k:'study', c:'py', w:'Upload Python PA1', n:'Due 22:59' },
       { k:'study', c:'py', w:'Confirm the Erklärung zur Portfolioprüfung', n:'Due 23:59, needs 2FA login' },
-      { k:'study', c:'py', w:'Python PA2 — continue' },
     ],
   };
   const WP_DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
