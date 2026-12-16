@@ -1871,8 +1871,8 @@
     { course:'AI Agents & Privacy', label:'MOSES exam registration closes', date:'2027-01-15T23:59', room:'MOSES', color:'#0097a7', deadline:'Mandatory — no registration, no exam' },
     { course:'AI Agents & Privacy', label:'Oral exam window starts', date:'2027-02-15T00:00', room:'TBA', color:'#0097a7', deadline:'15–26 Feb 2027' },
     { course:'Data Integration & Large-scale Analysis', label:'Exercise submission', date:'2027-01-28T23:59', room:'ISIS', color:'#2c3e50', deadline:'Exam prerequisite' },
-    { course:'Data Integration & Large-scale Analysis', label:'Exam (1st date)', date:'2027-02-04T16:00', room:'TBA', color:'#2c3e50', deadline:'Pick one of three dates' },
-    { course:'Data Integration & Large-scale Analysis', label:'Exam (2nd date)', date:'2027-02-25T16:00', room:'TBA', color:'#2c3e50', deadline:'' },
+    { course:'Data Integration & Large-scale Analysis', label:'Exam (1st date)', date:'2027-02-04T16:00', room:'TBA', color:'#2c3e50', deadline:'Main attempt — aim for 1.0' },
+    { course:'Data Integration & Large-scale Analysis', label:'Exam (2nd date)', date:'2027-02-25T16:00', room:'TBA', color:'#2c3e50', deadline:'Optional second attempt — only if sure to improve' },
     { course:'Data Integration & Large-scale Analysis', label:'Exam (3rd date)', date:'2027-03-18T16:00', room:'TBA', color:'#2c3e50', deadline:'' },
     { course:'Python für Ingenieure', label:'Homework due', date:'2026-11-08T23:59', room:'ISIS', color:'#27ae60', deadline:'' },
     { course:'Python für Ingenieure', label:'Exam registration', date:'2026-11-22T23:59', room:'MOSES', color:'#27ae60', deadline:'Done ✅' },
@@ -1936,18 +1936,18 @@
   const ROADMAP = [
     { from:'2026-12-14', to:'2026-12-20', t:'Birthday week: keep up with the lectures', g:[
       ['dl1','DL1 Sheet 9 (RNNs), Tue 23:55'], ['privacy','Privacy chapter 3'], ['misc','This week\'s new lectures: DL1, ML1, DIA, AI Agents'], ['py','Upload PA1 and confirm the Erklärung by Sun 20 Dec'] ] },
-    { from:'2026-12-21', to:'2027-01-03', t:'Holidays: DIA, Python, MLE, DL1', g:[
-      ['dia','Mornings, 3 h: DIA exercise (~27 h)'], ['mle','Afternoons, 2 h: MLE lectures 1–6 + A0–A2, alternating with DL1 review'], ['py','Evenings, 1 h: Python PA2 + lessons 7–10 for online test 2'], ['misc','Free: 24–26 Dec, 31 Dec, 1 Jan'] ] },
+    { from:'2026-12-21', to:'2027-01-03', t:'Holidays: DIA, ML1, DL1, Python', g:[
+      ['dia','Mornings, 3 h: DIA exercise (~27 h)'], ['ml1','Afternoons, 2 h: ML1 theory sheets with solutions, alternating with DL1 review'], ['mle','If there is time: MLE lectures 1–3'], ['py','Evenings, 1 h: Python PA2 + lessons 7–10 for online test 2'], ['misc','Free: 24–26 Dec, 31 Dec, 1 Jan'] ] },
     { from:'2027-01-04', to:'2027-01-17', t:'Python tests and registrations', g:[
-      ['py','Online test 2: Thu 7 Jan, start by 11:30'], ['py','Choose the final-test date by 14 Jan · upload PA2 by 17 Jan · final test Mon 18 Jan, 17:00'], ['agents','Oral exam: 30–45 min a day on AI Agents + Privacy'], ['misc','MOSES: AI Agents & Privacy by 15 Jan; ML1-X, DL1 and DIA as soon as they open'], ['dia','DIA exercise: keep going'] ] },
+      ['py','Online test 2: Thu 7 Jan, start by 11:30'], ['py','Choose the final-test date by 14 Jan · upload PA2 by 17 Jan · final test Mon 18 Jan, 17:00'], ['agents','Oral exam: 30–45 min a day on AI Agents + Privacy'], ['ml1','ML1 theory sheets: keep going'], ['misc','MOSES: AI Agents & Privacy by 15 Jan; ML1-X, DL1 and DIA as soon as they open'], ['dia','DIA exercise: keep going'] ] },
     { from:'2027-01-18', to:'2027-01-31', t:'Hand-ins', g:[
-      ['py','Python final test: Mon 18 Jan, 17:00, HE 101'], ['dia','DIA exercise: submit by 28 Jan'], ['py','PA3: upload by 31 Jan'], ['agents','Oral exam: keep memorising, add new chapters every Sunday'], ['mle','MLE: one new lecture a week'] ] },
-    { from:'2027-02-01', to:'2027-02-04', t:'DIA exam', g:[
-      ['dia','Review all DIA notes + old exams'], ['dia','DIA exam: Thu 4 Feb, 16:00'] ] },
+      ['py','Python final test: Mon 18 Jan, 17:00, HE 101'], ['dia','DIA exercise: submit by 28 Jan'], ['py','PA3: upload by 31 Jan'], ['agents','Oral exam: keep memorising, add new chapters every Sunday'], ['dl1','DL1 + ML1: one review block a day'] ] },
+    { from:'2027-02-01', to:'2027-02-04', t:'DIA exam (1st date)', g:[
+      ['dia','Review all DIA notes + old exams'], ['dia','DIA exam: Thu 4 Feb, 16:00 — aim for 1.0'] ] },
     { from:'2027-02-05', to:'2027-02-18', t:'DL1 (and MLE) exams', g:[
-      ['dl1','DL1: lectures, sheets, old exams and Gedächtnisprotokolle'], ['mle','MLE: register by 9 Feb, decide by 13 Feb · exam Tue 16 Feb, 14:30'], ['dl1','DL1 exam: Thu 18 Feb, 11:30, MA 001'], ['agents','Oral exam: 30 min a day'] ] },
-    { from:'2027-02-19', to:'2027-02-26', t:'Oral exam, start ML1', g:[
-      ['agents','AI Agents & Privacy oral exam (date in MOSES from 18 Jan)'], ['ml1','ML1: start with the L01–L09 review notes'] ] },
+      ['dl1','DL1: lectures, sheets, old exams and Gedächtnisprotokolle'], ['mle','MLE only if ready: register by 9 Feb (cancel by 13 Feb) · exam Tue 16 Feb, 14:30 — otherwise next semester'], ['dl1','DL1 exam: Thu 18 Feb, 11:30, MA 001'], ['agents','Oral exam: 30 min a day'] ] },
+    { from:'2027-02-19', to:'2027-02-26', t:'Oral exam, DIA 2nd date, ML1', g:[
+      ['agents','AI Agents & Privacy oral exam (date in MOSES from 18 Jan)'], ['dia','DIA 2nd date: Thu 25 Feb, 16:00 — only if 4 Feb was below target and you are sure to do better'], ['ml1','ML1: start with the L01–L09 review notes'] ] },
     { from:'2027-02-27', to:'2027-03-04', t:'ML1-X exam', g:[
       ['ml1','ML1: notes + exercise sheets + solutions'], ['ml1','ML1-X exam: Thu 4 Mar, 11:00, HE 101'] ] },
     { from:'2027-03-05', to:'2027-03-06', t:'Fly home', g:[ ['misc','6 March: flight'] ] },
