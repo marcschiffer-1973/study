@@ -53,7 +53,7 @@ function draw(){
  const q=$('q').value.trim().toLowerCase(),fa=AREA.find(x=>x[0]===area)[2],fo=OPT.filter(x=>on.has(x[0]));
  const L=R.filter(r=>fa(r)&&fo.every(x=>x[2](r))&&(!q||(r[1]+' '+r[0]).toLowerCase().includes(q)));
  $('n').textContent=L.length?L.length+' modules':'No modules match. Remove a filter or change the search.';
- $('b').innerHTML=L.map(r=>'<tr><td><a href="https://moseskonto.tu-berlin.de/moses/modultransfersystem/bolognamodule/ansehen.html?nummer='+r[0]+'" target="_blank" rel="noopener">'+esc(r[1])+'</a><small>#'+r[0]+(MINE[r[0]]?' · <span class="m">'+ML[MINE[r[0]]]+'</span>':'')+'</small></td><td>'+r[2]+' LP</td><td>'+r[4]+(r[3]?'':', ungraded')+'</td><td>'+TERM[r[5]]+'</td><td>'+[...r[6]].map(k=>'<span class="t t'+k+'">'+NAME[k]+'</span>').join('')+'</td></tr>').join('');
+ $('b').innerHTML=L.map(r=>'<tr><td><a href="https://moseskonto.tu-berlin.de/public/mts/m/'+r[0]+'.html" target="_blank" rel="noopener">'+esc(r[1])+'</a><small>#'+r[0]+(MINE[r[0]]?' · <span class="m">'+ML[MINE[r[0]]]+'</span>':'')+'</small></td><td>'+r[2]+' LP</td><td>'+r[4]+(r[3]?'':', ungraded')+'</td><td>'+TERM[r[5]]+'</td><td>'+[...r[6]].map(k=>'<span class="t t'+k+'">'+NAME[k]+'</span>').join('')+'</td></tr>').join('');
 }
 draw();
 </script>
