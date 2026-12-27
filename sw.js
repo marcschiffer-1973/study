@@ -1,4 +1,4 @@
-const CACHE = 'tu-study-v52';
+const CACHE = 'tu-study-v53';
 const ASSETS = [
   '/study/',
   '/study/index.html',
