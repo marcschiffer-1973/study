@@ -593,6 +593,9 @@
     .wp-due { margin-top: 1.6rem; background: #fff8e6; border: 1px solid #f3d27a; border-radius: var(--radius); padding: .8rem 1rem; font-size: .85rem; }
     .wp-due h4 { font-size: .85rem; margin-bottom: .4rem; }
     .wp-due li { margin-left: 1.1rem; margin-bottom: .15rem; }
+    .wp-pin { border-bottom: 1px solid #f3d27a; padding-bottom: .55rem; margin-bottom: .7rem; }
+    .wp-pin h4, .wp-pin strong { color: #c0392b; }
+    .wp-pin small { display: block; color: #555; font-size: .8rem; }
     .wp-road { margin-top: 2rem; }
     .wp-road h3 { font-size: 1rem; margin-bottom: .6rem; }
     .wp-phase { display: grid; grid-template-columns: 8.5rem 1fr; gap: .8rem; padding: .7rem .9rem; border-top: 1px solid var(--tu-border); }
@@ -1913,7 +1916,7 @@
     { course:'Python für Ingenieure', label:'Online test 1', date:'2026-12-03T00:00', room:'Online', color:'#27ae60', deadline:'Scope: see ISIS (likely Lektion 1–6/7, cf. Quiz 1–5)' },
     { course:'Python für Ingenieure', label:'PA group choice', date:'2026-12-06T23:59', room:'ISIS', color:'#27ae60', deadline:'Done ✅' },
     { course:'Python für Ingenieure', label:'PA1 due', date:'2026-12-20T22:59', room:'ISIS', color:'#27ae60', deadline:'PA1 finished — submit group file; PA discussion = +1 point' },
-    { course:'Python für Ingenieure', label:'Online test 2 (last online test)', date:'2027-01-07T07:30', room:'Online (ISIS, 2FA login)', color:'#27ae60', deadline:'Open 07:30–12:00 · start by 11:30 · 30 min · 1 attempt · open book' },
+    { course:'Python für Ingenieure', label:'Online test 2 (last online test)', date:'2027-01-07T07:30', room:'Online (ISIS, 2FA login)', color:'#27ae60', deadline:'Open 07:30–12:00 · start by 11:30 · 30 min · 1 attempt · open book', pin:true, until:'2027-01-07T11:30' },
     { course:'Python für Ingenieure', label:'Choose final-test date', date:'2027-01-14T23:59', room:'ISIS', color:'#27ae60', deadline:'Opens 7 Jan 15:00 · 18 Jan or 25 Jan, 17:00, HE 101' },
     { course:'Python für Ingenieure', label:'PA2 due', date:'2027-01-17T22:59', room:'ISIS', color:'#27ae60', deadline:'' },
     { course:'Python für Ingenieure', label:'Final test (1st date)', date:'2027-01-18T17:00', room:'HE 101', color:'#27ae60', deadline:'' },
@@ -2080,8 +2083,14 @@
 
     // deadlines in the next 7 days, from the exam countdown list
     const now = new Date(), in7 = new Date(now.getTime() + 7*86400000);
-    const due = EXAMS.filter(e => { const d = new Date(e.date); return d >= now && d <= in7; });
-    document.getElementById('wp-due').innerHTML = '<h4>⏰ Due in the next 7 days</h4>' + (due.length
+    const due = EXAMS.filter(e => { const d = new Date(e.date); return !e.pin && d >= now && d <= in7; });
+    // important ones (pin:true) are shown from now on, until "until" has passed
+    const pinned = EXAMS.filter(e => e.pin && new Date(e.until || e.date) >= now);
+    const daysTo = e => { const a = new Date(e.date), b = new Date(now); a.setHours(12,0,0,0); b.setHours(12,0,0,0); return Math.round((a - b) / 86400000); };
+    const left = n => n <= 0 ? 'today' : n === 1 ? 'tomorrow' : `${n} days left`;
+    document.getElementById('wp-due').innerHTML = (pinned.length
+      ? '<div class="wp-pin"><h4>📌 Important</h4><ul>' + pinned.map(e => `<li><strong>${new Date(e.date).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})} · ${left(daysTo(e))}</strong> — ${e.course}: ${e.label}<small>${e.deadline}</small></li>`).join('') + '</ul></div>'
+      : '') + '<h4>⏰ Due in the next 7 days</h4>' + (due.length
       ? '<ul>' + due.map(e => `<li><strong>${new Date(e.date).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</strong> — ${e.course}: ${e.label}</li>`).join('') + '</ul>'
       : 'Nothing in the countdown — check ISIS for weekly sheets.');
   })();
