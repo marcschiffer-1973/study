@@ -603,7 +603,6 @@
     .wp-phase.past { opacity: .5; }
     .wp-phase ul { list-style: none; margin-top: .25rem; }
     .wp-phase li { font-size: .82rem; color: #555; padding-left: .7rem; border-left: 3px solid var(--c, #999); margin-bottom: .2rem; }
-    @media (max-width: 520px) { .wp-phase { grid-template-columns: 1fr; gap: .2rem; } #plan { padding: 3rem 1rem; } .wp-item { grid-template-columns: 1fr; gap: .2rem; } }
     #studylog { padding: 4rem 2rem; background: var(--tu-light); }
 
     .sl-header { display:flex; align-items:center; justify-content:space-between; max-width:860px; margin:0 auto 1.5rem; flex-wrap:wrap; gap:.8rem; }
@@ -692,12 +691,6 @@
     flex-shrink: 0;
   }
 
-  /* ── Responsive ── */
-    @media (max-width: 600px) {
-      .nav-links { display: none; }
-      .hero { padding: 3rem 1.2rem 2.5rem; }
-      .hero-meta { gap: 1.2rem; }
-    }
   /* ── User avatar in nav ── */
   .nav-user {
     display: flex;
@@ -740,17 +733,195 @@
     color: var(--tu-red);
     border-color: var(--tu-red);
   }
+
+  /* ── All sizes ── */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  section { scroll-margin-top: 62px; }
+  #campus-map { position: relative; z-index: 0; }   /* keeps the map below the sticky menu */
+  .nav-brand, .btn-signout, .nav-links a, .nav-user .user-name { white-space: nowrap; }
+  .nav-user .avatar { flex-shrink: 0; }
+  .brand-short, .nav-out, .nav-toggle, .tt-daytabs, .wp-road .exam-more { display: none; }
+  .semester-header { flex-wrap: wrap; }
+  .modules-grid { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+  .exam-grid { grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }
+  .exam-grid:not(.all) .exam-card.past { display: none; }
+  .exam-more {
+    display: block; margin: 1.2rem auto 0; padding: .6rem 1.4rem;
+    font: inherit; font-size: .88rem; font-weight: 600; color: var(--tu-gray);
+    background: #fff; border: 1.5px solid var(--tu-border); border-radius: 8px; cursor: pointer;
+  }
+  .tt-day.is-off .tt-ev { display: none; }
+  .tt-day.is-off .tt-daybody::before { content: attr(data-off); display: block; padding: 1.1rem .3rem; text-align: center; font-size: .82rem; color: #888; }
+  .exam-more:hover { border-color: var(--tu-red); color: var(--tu-red); }
+  .nav-toggle:focus-visible, .exam-more:focus-visible, .tt-daytabs button:focus-visible,
+  .wp-tab:focus-visible, .semester-header:focus-visible { outline: 2px solid var(--s2); outline-offset: 2px; }
+
+  /* ── Small laptop: short name, so the full menu fits ── */
+  @media (min-width: 1221px) and (max-width: 1640px) {
+    .brand-long, .nav-user .user-name { display: none; }
+    .brand-short { display: inline; }
+    .nav-links { gap: 1.05rem; }
+  }
+
+  /* ── Tablet and phone: the menu folds behind a button ── */
+  @media (max-width: 1220px) {
+    .nav-user { margin-left: auto; }
+    .nav-toggle {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      width: 44px; height: 44px; margin: 0 -.6rem 0 .5rem; background: none; border: none; cursor: pointer;
+    }
+    .nav-toggle span { width: 22px; height: 2px; border-radius: 2px; background: var(--tu-dark); transition: transform .2s, opacity .2s; }
+    nav.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+    nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .nav-links {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .2rem;
+      padding: .7rem 1rem 1rem; background: #fff; border-bottom: 3px solid var(--tu-red);
+      box-shadow: 0 14px 24px rgba(0,0,0,.16); max-height: calc(100vh - 62px); overflow-y: auto;
+    }
+    nav.open .nav-links { display: grid; }
+    .nav-links a, .nav-out button {
+      display: block; width: 100%; padding: .75rem .7rem; border-radius: 6px;
+      font: inherit; font-size: 1rem; font-weight: 500; text-align: left; color: var(--tu-dark);
+      background: none; border: none; cursor: pointer;
+    }
+    .nav-links a:hover, .nav-links a:active, .nav-out button:active { background: var(--tu-light); }
+  }
+
+  /* ── Phone ── */
+  @media (max-width: 640px) {
+    /* daily things first: plan, timetable, exams */
+    body { display: flex; flex-direction: column; }
+    nav { order: -9; } .hero { order: -8; } #plan { order: -7; } #timetable { order: -6; }
+    #exams { order: -5; } #studylog { order: -4; } #map { order: -3; }
+
+    nav { height: 56px; padding: 0 1rem; }
+    .brand-long, .nav-user .user-name, .nav-user .btn-signout { display: none; }
+    .brand-short { display: inline; }
+    .nav-out { display: block; }
+
+    .hero { padding: 1.1rem 1rem 1.2rem; }
+    .hero .hero-subtitle { font-size: .75rem; margin: 0 auto .25rem; }
+    .hero h1 { font-size: 1.25rem; margin-bottom: 0; }
+    .hero p:not(.hero-subtitle), .hero-meta { display: none; }
+
+    #overview, #timetable, #plan, #studylog, #exams, #map, #skills { padding: 2rem 1rem; }
+    .section-title { margin-bottom: 1.2rem; }
+    .section-title h2 { font-size: 1.4rem; }
+    .section-title p { font-size: .9rem; margin-top: .2rem; }
+
+    /* plan */
+    .wp-tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: .3rem; }
+    .wp-tab { padding: .65rem 0; text-align: center; border-radius: 8px; }
+    .wp-today, .wp-lbl { display: none; }
+    .wp-item { grid-template-columns: auto 1fr; gap: .75rem; padding: .8rem .9rem; align-items: center; }
+    .wp-time input { display: block; width: 22px; height: 22px; }
+    .wp-what { font-size: .95rem; line-height: 1.45; }
+    .wp-what small, .wp-pin small { font-size: .85rem; }
+    .wp-sum { font-size: .85rem; }
+    .wp-due { font-size: .92rem; padding: .9rem 1rem; }
+    .wp-due h4 { font-size: .95rem; }
+    .wp-due li { margin-bottom: .35rem; }
+    .wp-phase { grid-template-columns: 1fr; gap: .15rem; padding: .8rem .8rem; }
+    .wp-phase.past, .wp-road:not(.all) .wp-phase.later { display: none; }
+    .wp-road .exam-more { display: block; }
+    .wp-phase li { font-size: .88rem; margin-bottom: .35rem; }
+
+    /* timetable: one day at a time, as a list */
+    .tt-week-nav { gap: .5rem; margin-bottom: .9rem; }
+    .tt-week-nav button { width: 44px; height: 44px; flex-shrink: 0; }
+    .tt-week-label { min-width: 0; flex: 1; }
+    .tt-week-label small { font-size: .85rem; }
+    .tt-daytabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: .35rem; margin-bottom: .8rem; }
+    .tt-daytabs button {
+      padding: .45rem 0; font: inherit; font-size: .88rem; font-weight: 600; line-height: 1.25; color: var(--tu-gray);
+      background: #fff; border: 1.5px solid var(--tu-border); border-radius: 8px; cursor: pointer;
+    }
+    .tt-daytabs small { display: block; font-size: .78rem; font-weight: 400; }
+    .tt-daytabs .is-today { border-color: var(--s2); color: var(--s2); }
+    .tt-daytabs .is-active { background: var(--s2); border-color: var(--s2); color: #fff; }
+    .tt-outer { overflow: visible; }
+    .tt-wrap { display: block; min-width: 0; }
+    .tt-timecol, .tt-dayhdr, .tt-legend { display: none; }
+    .tt-days { display: block; }
+    .tt-day { display: none; }
+    .tt-day.is-picked { display: block; }
+    .tt-daybody { height: auto; background: none; display: flex; flex-direction: column; gap: .5rem; }
+    .tt-ev, .tt-ev-l, .tt-ev-r {
+      position: relative; left: auto; right: auto; top: auto !important; height: auto !important;
+      flex-flow: row wrap; padding: .7rem .9rem; border-radius: 8px; gap: .1rem .8rem;
+    }
+    .tt-ev b { width: 100%; font-size: .98rem; white-space: normal; }
+    .tt-ev span { font-size: .87rem; opacity: .95; white-space: normal; }
+    .tt-note { font-size: .85rem; }
+    .tp-close { top: .3rem; right: .3rem; width: 44px; height: 44px; font-size: 1.5rem; }
+    .tp-row { font-size: .9rem; }
+
+    /* exams: days left on the left, the next eight first */
+    .exam-grid { gap: .6rem; }
+    .exam-grid:not(.all) .exam-card.later { display: none; }
+    .exam-card { display: grid; grid-template-columns: 3.4rem 1fr; column-gap: .8rem; row-gap: .12rem; padding: .75rem .9rem; }
+    .exam-card > * { grid-column: 2; }
+    .exam-card .ec-countdown { grid-column: 1; grid-row: 1 / span 5; margin: 0; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; }
+    .exam-card .ec-days { font-size: 1.5rem; }
+    .exam-card .ec-course, .exam-card .ec-deadline, .exam-card .ec-days-label { font-size: .75rem; }
+    .exam-card .ec-label { font-size: .95rem; }
+    .exam-card .ec-detail { font-size: .85rem; }
+    .exam-more { width: 100%; padding: .8rem; font-size: .95rem; }
+
+    /* study log: course names stay in place, days scroll */
+    .sl-header { margin-bottom: 1rem; }
+    .sl-week-nav { width: 100%; justify-content: space-between; }
+    .sl-week-nav button { width: 44px; height: 44px; flex-shrink: 0; }
+    .sl-lock-btn { min-height: 40px; }
+    .sl-table th.sl-course-col { min-width: 118px; padding: .5rem .6rem; }
+    .sl-table td.sl-course-name { width: 118px; padding: .4rem .6rem; font-size: .82rem; line-height: 1.3; }
+    .sl-table th:first-child, .sl-table td:first-child { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--tu-border); }
+    .sl-table th:first-child { background: var(--tu-dark); }
+    .sl-table td:first-child { background: #fff; }
+    .sl-table tfoot td:first-child { background: #f9f9f9; }
+    .sl-input { height: 38px; font-size: 16px; }   /* 16px stops the iPhone from zooming in */
+
+    #campus-map { height: 300px; }
+    .map-legend-item { padding: .5rem .8rem; font-size: .82rem; }
+
+    .timeline { grid-template-columns: 1fr; gap: .8rem; }
+    .timeline-card { padding: 1rem 1.1rem; }
+    .timeline-card:hover { transform: none; }
+    .timeline-card p { font-size: .9rem; }
+    .timeline-card a { padding: .4rem 0; font-size: .9rem; }
+
+    /* semesters: tap the title to open */
+    .semester-section { padding: 0 1rem; border-top: 1px solid var(--tu-border); }
+    .semester-section.open { padding-bottom: 1.6rem; }
+    .semester-section:not(.open) > :not(.semester-header) { display: none; }
+    .semester-header { position: relative; gap: .4rem; margin: 0; padding: 1.1rem 2.4rem 1.1rem 0; cursor: pointer; }
+    .semester-header::after { content: '+'; position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); font-size: 1.7rem; font-weight: 300; color: var(--tu-gray); }
+    .semester-section.open .semester-header::after { content: '–'; }
+    .semester-badge { font-size: .75rem; white-space: normal; }
+    .semester-header h2 { width: 100%; font-size: 1.12rem; line-height: 1.3; }
+    .progress-wrap { margin-bottom: 1.2rem; }
+    .progress-label { flex-wrap: wrap; gap: 0 .8rem; }
+    .module-card { padding: 1rem 1.1rem; }
+    .module-card .module-type { font-size: .75rem; }
+    .module-card p { overflow-wrap: anywhere; }
+
+    .skills-grid { grid-template-columns: 1fr 1fr; gap: .5rem; }
+    .skill-tag { padding: .65rem .7rem; font-size: .82rem; }
+    footer { padding: 1.5rem 1rem; }
+  }
   </style>
 </head>
 <body>
 
 <!-- ── Navigation ── -->
-<nav>
+<nav id="topnav">
   <a class="nav-brand" href="#">
     <span class="tu-badge">TU</span>
-    MSc Information System Management
+    <span class="brand-long">MSc Information System Management</span><span class="brand-short">MSc ISM</span>
   </a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="nav-links">
     <li><a href="#overview">Overview</a></li>
     <li><a href="#timetable">Timetable</a></li>
     <li><a href="#plan">Plan</a></li>
@@ -763,12 +934,14 @@
     <li><a href="#sem3">Semester 3</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="invest.html" style="color:#e91e8c;font-weight:700;">🌸 投资</a></li>
+    <li class="nav-out"><button type="button" onclick="signOut()">Sign out</button></li>
   </ul>
   <div class="nav-user">
     <div class="avatar" id="nav-avatar"></div>
     <span class="user-name" id="nav-name"></span>
     <button class="btn-signout" onclick="signOut()">Sign out</button>
   </div>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
 </nav>
 
 <!-- ── Hero ── -->
@@ -848,6 +1021,8 @@
     <button id="tt-next" onclick="changeWeek(1)">&#8594;</button>
   </div>
 
+  <div class="tt-daytabs" id="tt-daytabs"></div>
+
   <div class="tt-outer">
     <div class="tt-wrap">
 
@@ -909,7 +1084,7 @@
               <span>HFT-TA 125 · Group 2</span>
             </div>
             <div class="tt-ev" style="--c:#2980b9;top:180px;height:120px">
-              <b>Math Foundations for ML</b>
+              <b data-until="2026-11-25">Math Foundations for ML</b>
               <span>12:15–13:45</span>
               <span>SG04 501 · until 25 Nov</span>
             </div>
@@ -958,7 +1133,7 @@
               <span>SG04 501</span>
             </div>
             <div class="tt-ev" style="--c:#2980b9;top:300px;height:120px">
-              <b>Math Foundations for ML Exercise</b>
+              <b data-until="2026-11-27">Math Foundations for ML Exercise</b>
               <span>14:15–15:45</span>
               <span>SG04 501 · until 27 Nov</span>
             </div>
@@ -1018,7 +1193,7 @@
     <span id="sl-save-status" style="font-size:.78rem;margin-left:.5rem;"></span>
   </div>
 
-  <div style="overflow-x:auto;max-width:1000px;margin:0 auto;">
+  <div class="sl-wrap" style="overflow-x:auto;max-width:1000px;margin:0 auto;">
     <table class="sl-table" id="sl-table">
       <thead id="sl-thead"></thead>
       <tbody id="sl-tbody"></tbody>
@@ -1486,9 +1661,48 @@
 
 
 <script>
+  // ── Menu button (tablet and phone) ──
+  (function () {
+    const nav = document.getElementById('topnav'), btn = document.getElementById('nav-toggle');
+    const set = on => { nav.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); };
+    btn.addEventListener('click', () => set(!nav.classList.contains('open')));
+    document.getElementById('nav-links').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    document.addEventListener('click', e => { if (!nav.contains(e.target)) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  })();
+
+  // ── Phone: semester sections are folded, tap the title to open ──
+  const PHONE = window.matchMedia('(max-width: 640px)');
+  function setSemester(sec, on) {
+    sec.classList.toggle('open', on);
+    if (PHONE.matches) sec.querySelector('.semester-header').setAttribute('aria-expanded', on);
+  }
+  (function () {
+    const secs = [...document.querySelectorAll('.semester-section')];
+    secs.forEach(sec => {
+      const head = sec.querySelector('.semester-header');
+      const flip = () => { if (PHONE.matches) setSemester(sec, !sec.classList.contains('open')); };
+      head.addEventListener('click', flip);
+      head.addEventListener('keydown', e => { if (PHONE.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(); } });
+    });
+    const roles = () => secs.forEach(sec => {
+      const head = sec.querySelector('.semester-header');
+      if (PHONE.matches) { head.setAttribute('role', 'button'); head.tabIndex = 0; head.setAttribute('aria-expanded', sec.classList.contains('open')); }
+      else ['role', 'tabindex', 'aria-expanded'].forEach(a => head.removeAttribute(a));
+    });
+    roles();
+    PHONE.addEventListener('change', roles);
+    // links such as #sem2 open the section before the browser jumps to it
+    const openTarget = id => { const sec = id && document.getElementById(id); if (sec && sec.classList.contains('semester-section')) setSemester(sec, true); };
+    document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) openTarget(a.getAttribute('href').slice(1)); });
+    openTarget(location.hash.slice(1));
+  })();
+
   // ── Quick-link: open a <details> and scroll to it ──
   function openDetails(id) {
     const el = document.getElementById(id);
+    const sec = el && el.closest('.semester-section');
+    if (sec) setSemester(sec, true);
     if (el) { el.open = true; setTimeout(() => el.scrollIntoView({ behavior:'smooth', block:'start' }), 50); }
   }
 
@@ -1760,8 +1974,12 @@
     setTimeout(() => status.textContent = '', 4000);
   }
 
-  function slPrevWeek() { slWeekOffset--; slUpdateDisplay(); }
-  function slNextWeek() { slWeekOffset++; slUpdateDisplay(); }
+  function slShowToday() {
+    const wrap = document.querySelector('.sl-wrap'), day = wrap.querySelector('.sl-today-col'), first = wrap.querySelector('.sl-course-col');
+    wrap.scrollLeft = day && first ? day.offsetLeft - first.offsetWidth : 0;
+  }
+  function slPrevWeek() { slWeekOffset--; slUpdateDisplay(); slShowToday(); }
+  function slNextWeek() { slWeekOffset++; slUpdateDisplay(); slShowToday(); }
 
   function slSetLocked(locked) {
     slUnlocked = !locked;
@@ -1786,7 +2004,7 @@
   }
 
   slBuildTable();
-  slLoadData().then(() => slUpdateDisplay());
+  slLoadData().then(() => { slUpdateDisplay(); slShowToday(); });
 
   // ── Timetable popup ──
   const TT_INFO = {
@@ -1849,6 +2067,22 @@
     return d.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
   }
 
+  // days without classes
+  const TT_OFF = [
+    { from:'2026-12-18', to:'2027-01-04', why:'Winter break' },
+    { from:'2027-02-14', to:'2027-04-11', why:'No lectures' },
+  ];
+  // phone: one day at a time
+  const TT_DAYS = ['tt-mon','tt-tue','tt-wed','tt-thu','tt-fri'];
+  const ttTabs = document.getElementById('tt-daytabs');
+  let ttDay = 0;
+  ttTabs.innerHTML = ['Mon','Tue','Wed','Thu','Fri'].map((d, i) => `<button type="button" onclick="pickTtDay(${i})">${d}<small></small></button>`).join('');
+  function pickTtDay(i) {
+    ttDay = i;
+    TT_DAYS.forEach((id, k) => document.getElementById(id).classList.toggle('is-picked', k === i));
+    [...ttTabs.children].forEach((b, k) => { b.classList.toggle('is-active', k === i); b.setAttribute('aria-pressed', k === i); });
+  }
+
   function renderWeek(offset) {
     const mon = new Date(SEM_START);
     mon.setDate(mon.getDate() + offset * 7);
@@ -1865,15 +2099,20 @@
     document.getElementById('tt-next').disabled = offset >= SEM_END_WEEK;
 
     // highlight today's column
-    const days = ['tt-mon','tt-tue','tt-wed','tt-thu','tt-fri'];
-    days.forEach(id => { const el = document.getElementById(id); if(el) el.classList.remove('is-today'); });
-    const today = new Date();
+    const today = new Date(); today.setHours(0,0,0,0);
     const startOfMon = new Date(mon); startOfMon.setHours(0,0,0,0);
     const diffDays = Math.round((today - startOfMon) / 86400000);
-    if (diffDays >= 0 && diffDays <= 4) {
-      const el = document.getElementById(days[diffDays]);
-      if (el) el.classList.add('is-today');
-    }
+    TT_DAYS.forEach((id, i) => {
+      const el = document.getElementById(id), d = new Date(mon); d.setDate(d.getDate() + i);
+      const key = slDayKey(d), off = TT_OFF.find(o => key >= o.from && key <= o.to);
+      el.classList.toggle('is-today', i === diffDays);
+      el.classList.toggle('is-off', !!off);
+      el.querySelector('.tt-daybody').dataset.off = off ? off.why : '';
+      el.querySelectorAll('b[data-until]').forEach(b => { b.parentElement.style.display = key > b.dataset.until ? 'none' : ''; });
+      ttTabs.children[i].classList.toggle('is-today', i === diffDays);
+      ttTabs.children[i].lastElementChild.textContent = d.getDate();
+    });
+    pickTtDay(diffDays >= 0 && diffDays <= 4 ? diffDays : ttDay);
   }
 
   function changeWeek(delta) {
@@ -1937,6 +2176,7 @@
   (function buildExams() {
     const grid = document.getElementById('exam-grid');
     const now = new Date();
+    let ahead = 0;
     EXAMS.forEach(ex => {
       const examDate = new Date(ex.date);
       const diffMs = examDate - now;
@@ -1949,7 +2189,8 @@
         examDate.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
 
       const card = document.createElement('div');
-      card.className = 'exam-card' + (past ? ' past' : '') + (soon ? ' soon' : '');
+      const later = !past && ++ahead > 8;
+      card.className = 'exam-card' + (past ? ' past' : '') + (soon ? ' soon' : '') + (later ? ' later' : '');
       card.style.setProperty('--c', ex.color);
       card.innerHTML = `
         <div class="ec-course">${ex.course}</div>
@@ -1964,6 +2205,17 @@
       `;
       grid.appendChild(card);
     });
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'exam-more';
+    const showAll = on => {
+      grid.classList.toggle('all', on);
+      more.textContent = on ? 'Show less' : `Show all ${EXAMS.length} (incl. past)`;
+      more.setAttribute('aria-expanded', on);
+    };
+    more.addEventListener('click', () => showAll(!grid.classList.contains('all')));
+    showAll(false);
+    grid.after(more);
   })();
 
 
@@ -2040,7 +2292,7 @@
       const done = readDone(day);
       list.innerHTML = items.map((it, i) => `
         <label class="wp-item todo${done.includes(i) ? ' done' : ''}" style="--c:${WP_C[it.c]}">
-          <div class="wp-time">${it.k === 'free' ? 'Free' : `<input type="checkbox" data-i="${i}"${done.includes(i) ? ' checked' : ''}> To do`}</div>
+          <div class="wp-time">${it.k === 'free' ? 'Free' : `<input type="checkbox" data-i="${i}"${done.includes(i) ? ' checked' : ''}> <span class="wp-lbl">To do</span>`}</div>
           <div class="wp-what">${it.w}${it.n ? `<small>${it.n}</small>` : ''}</div>
         </label>`).join('');
       list.querySelectorAll('input').forEach(box => box.addEventListener('change', () => {
@@ -2068,18 +2320,20 @@
     WP_DAYS.forEach((d,i) => {
       const b = document.createElement('button');
       b.className = 'wp-tab' + (i === todayIdx ? ' is-today' : '');
-      b.textContent = i === todayIdx ? `${d} · today` : d;
+      b.innerHTML = i === todayIdx ? `${d}<span class="wp-today"> · today</span>` : d;
       b.addEventListener('click', () => show(i));
       tabs.appendChild(b);
     });
     show(todayIdx);
 
     const nowIso = iso(today), fmt = d => new Date(d + 'T12:00').toLocaleDateString('en-GB', { day:'numeric', month:'short' });
-    document.getElementById('wp-road').innerHTML = '<h3>Road to 4 March</h3>' + ROADMAP.map(r => `
-      <div class="wp-phase${nowIso > r.to ? ' past' : ''}${nowIso >= r.from && nowIso <= r.to ? ' now' : ''}">
+    const road = document.getElementById('wp-road'), firstOpen = ROADMAP.findIndex(r => nowIso <= r.to);
+    road.innerHTML = '<h3>Road to 4 March</h3>' + ROADMAP.map((r, i) => `
+      <div class="wp-phase${nowIso > r.to ? ' past' : ''}${nowIso >= r.from && nowIso <= r.to ? ' now' : ''}${i > firstOpen + 1 ? ' later' : ''}">
         <div class="wp-time">${fmt(r.from)} – ${fmt(r.to)}</div>
         <div class="wp-what"><strong>${r.t}</strong><ul>${r.g.map(([c, w]) => `<li style="--c:${WP_C[c]}">${w}</li>`).join('')}</ul></div>
-      </div>`).join('');
+      </div>`).join('') + '<button type="button" class="exam-more">Show the whole road</button>';
+    road.lastElementChild.addEventListener('click', e => { e.target.textContent = road.classList.toggle('all') ? 'Show less' : 'Show the whole road'; });
 
     // deadlines in the next 7 days, from the exam countdown list
     const now = new Date(), in7 = new Date(now.getTime() + 7*86400000);
@@ -2212,7 +2466,7 @@
   }
 
   const mapBounds = L.latLngBounds(BUILDINGS.map(b => [b.lat, b.lng]));
-  const map = L.map('campus-map').setView(mapBounds.getCenter(), 16);
+  const map = L.map('campus-map', { dragging: !L.Browser.mobile }).setView(mapBounds.getCenter(), 16);
   setTimeout(() => { map.invalidateSize(); map.fitBounds(mapBounds, { padding: [30, 30], maxZoom: 17 }); }, 0);
 
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {

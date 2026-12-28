@@ -1,4 +1,4 @@
-const CACHE = 'tu-study-v56';
+const CACHE = 'tu-study-v57';
 const ASSETS = [
   '/study/',
   '/study/index.html',
@@ -35,6 +35,17 @@ self.addEventListener('fetch', e => {
   if (e.request.url.includes('npoint.io')) {
     e.respondWith(
       fetch(e.request).catch(() => new Response('{}', { headers: { 'Content-Type': 'application/json' } }))
+    );
+    return;
+  }
+
+  // Pages: newest version from the network, the saved copy only when offline
+  if (e.request.mode === 'navigate') {
+    e.respondWith(
+      fetch(e.request, { cache: 'no-cache' }).then(res => {
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(url.pathname, copy)); }
+        return res;
+      }).catch(() => caches.match(url.pathname).then(hit => hit || caches.match('/study/index.html')))
     );
     return;
   }
